@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 포트폴리오 - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-container">
+        <div class="interactive-ball" id="ball1"></div>
+        <div class="interactive-ball" id="ball2"></div>
+    </div>
+
+    <header class="navbar">
+        <div class="logo">Mirae.K</div>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item active">Home</a>
+            <a href="about.html" class="nav-item">About</a>
+            <a href="works.html" class="nav-item">Works</a>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <div class="hero-content">
+            <div class="profile-wrapper">
+                <img src="kim-mirae.png" alt="김미래 프로필 사진" class="profile-img">
+                <div class="profile-glow"></div>
+            </div>
+            
+            <h1 class="typing-title">
+                <span class="typing-text"></span><span class="cursor">|</span>
+            </h1>
+            <p class="sub-title">AI 마케팅 및 스마트 오피스 운영 전문가</p>
+        </div>
+    </main>
+
+    <script>
+        // 1. 타이핑 애니메이션 효과
+        const content = "데이터로 읽고, AI로 실행하는 하이브리드 인재, 김미래입니다.";
+        const textSpan = document.querySelector(".typing-text");
+        let index = 0;
+
+        function typing() {
+            if (index < content.length) {
+                textSpan.textContent += content.charAt(index);
+                index++;
+                setTimeout(typing, 100); // 글자 타이핑 속도 (ms)
+            }
+        }
+        
+        // 페이지 로드 후 타이핑 시작
+        window.addEventListener('DOMContentLoaded', typing);
+
+        // 2. 마우스 움직임에 반응하는 배경 오브젝트 효과
+        const ball1 = document.getElementById('ball1');
+        const ball2 = document.getElementById('ball2');
+
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+
+            // 마우스 위치에 따라 은은하고 느리게 따라오도록 설정 (딜레이 효과)
+            ball1.style.transform = `translate(${mouseX * 0.03}px, ${mouseY * 0.03}px)`;
+            ball2.style.transform = `translate(${mouseX * -0.02}px, ${mouseY * -0.02}px)`;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 포트폴리오 - About</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* about.html 전용 내부 스타일 (style.css와 완벽 호환) */
+        .about-layout {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            padding: 40px 20px;
+            text-align: left;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #809A6F; /* 올리브 그린 포인트 */
+            margin-bottom: 25px;
+            font-weight: 700;
+            border-left: 4px solid #809A6F;
+            padding-left: 12px;
+        }
+
+        /* --- 스킬 섹션 스타일 --- */
+        .skill-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .btn-trigger {
+            background-color: transparent;
+            border: 2px solid #809A6F;
+            color: #809A6F;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+            align-self: flex-start;
+        }
+
+        .btn-trigger:hover {
+            background-color: #809A6F;
+            color: #0B0F19;
+            box-shadow: 0 0 15px rgba(128, 154, 111, 0.4);
+        }
+
+        .skill-box {
+            width: 100%;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .skill-bar-bg {
+            width: 100%;
+            height: 12px;
+            background-color: #1E293B;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            width: 0%; /* 초기 상태 0% */
+            background: linear-gradient(90deg, #5A6E4E, #809A6F);
+            border-radius: 6px;
+            transition: width 1.5s cubic-bezier(0.1, 0.8, 0.2, 1);
+        }
+
+        /* --- 로드맵(타임라인) 섹션 스타일 --- */
+        .roadmap-container {
+            position: relative;
+            padding-left: 25px;
+            border-left: 2px solid #1E293B;
+        }
+
+        .roadmap-item {
+            position: relative;
+            margin-bottom: 35px;
+        }
+
+        .roadmap-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #809A6F;
+            border: 3px solid #0B0F19;
+            box-shadow: 0 0 8px #809A6F;
+        }
+
+        .roadmap-date {
+            font-size: 0.9rem;
+            color: #809A6F;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .roadmap-title {
+            font-size: 1.1rem;
+            color: #E2E8F0;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .roadmap-desc {
+            font-size: 0.95rem;
+            color: #94A3B8;
+            line-height: 1.4;
+        }
+
+        /* 반응형 레이아웃 */
+        @media (max-width: 768px) {
+            .about-layout {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-container">
+        <div class="interactive-ball" id="ball1"></div>
+        <div class="interactive-ball" id="ball2"></div>
+    </div>
+
+    <header class="navbar">
+        <div class="logo">Mirae.K</div>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item">Home</a>
+            <a href="about.html" class="nav-item active">About</a> <a href="works.html" class="nav-item">Works</a>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <div class="about-layout">
+            
+            <section class="skill-container">
+                <h2 class="section-title">Skills</h2>
+                <button class="btn-trigger" onclick="fillSkills()">내 역량 확인하기</button>
+                
+                <div class="skill-box">
+                    <div class="skill-info">
+                        <span>AI 활용 능력 (Gemini/ChatGPT/Copilot) </span>
+                        <span>95% </span>
+                    </div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" data-percent="95%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-box">
+                    <div class="skill-info">
+                        <span>Office 자동화 (엑셀/PPT) </span>
+                        <span>90% </span>
+                    </div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" data-percent="90%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-box">
+                    <div class="skill-info">
+                        <span>데이터 분석 (Python/Tableau) </span>
+                        <span>80% </span>
+                    </div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" data-percent="80%"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="section-title">Roadmap</h2>
+                <div class="roadmap-container">
+                    
+                    <div class="roadmap-item">
+                        <div class="roadmap-date">2025.03 ~ 2026.02 </div>
+                        <div class="roadmap-title">OO 기업 AI 도입 인턴 </div>
+                        <div class="roadmap-desc">워크플로우 자동화 공정 설계 및 도입 기여 </div>
+                    </div>
+
+                    <div class="roadmap-item">
+                        <div class="roadmap-date">2024.08 </div>
+                        <div class="roadmap-title">제1회 AX(AI 전환) 공모전 </div>
+                        <div class="roadmap-desc">핵심 아이디어 제안 및 최우수상 수상 </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        // 버튼 클릭 시 스킬 게이지가 애니메이션으로 차오르는 함수
+        function fillSkills() {
+            const skillBars = document.querySelectorAll('.skill-bar-fill');
+            skillBars.forEach(bar => {
+                const targetPercent = bar.getAttribute('data-percent');
+                bar.style.width = targetPercent;
+            });
+        }
+
+        // 마우스 움직임에 반응하는 배경 효과 (index.html과 동일하게 유지하여 일관성 부여)
+        const ball1 = document.getElementById('ball1');
+        const ball2 = document.getElementById('ball2');
+
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+
+            ball1.style.transform = `translate(${mouseX * 0.03}px, ${mouseY * 0.03}px)`;
+            ball2.style.transform = `translate(${mouseX * -0.02}px, ${mouseY * -0.02}px)`;
+        });
+    </script>
+</body>
+</html>
